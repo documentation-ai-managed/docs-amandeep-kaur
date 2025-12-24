@@ -1,0 +1,121 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in Amandeep Kaur HSG to stay informed on new features.
+---
+
+## Recent Updates
+
+Stay current with the latest releases of Amandeep Kaur HSG. Review the changelogs below to see new features, improvements, and fixes. Upgrade promptly to benefit from enhanced performance and security.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time dashboard analytics for monitoring user activity.
+- Introduced webhook support for custom integrations with external services.
+
+## Improvements
+
+- Optimized API response times by `>30%` under high load.
+- Enhanced UI with dark mode toggle for better accessibility.
+
+## Bug Fixes
+
+- Fixed authentication token refresh issues during long sessions.
+- Resolved data export failures for large datasets.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated multi-factor authentication (MFA) for account security.
+- Added bulk import functionality for CSV and JSON files.
+
+## Bug Fixes
+
+- Corrected pagination errors in the user management table.
+- Patched vulnerability in file upload handling (CVE-2024-XXXX).
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API endpoints from `/v1/` to `/v2/` prefix. Migrate your integrations.
+
+## New Features
+
+- Launched core dashboard with real-time metrics.
+- Implemented user role-based access control (RBAC).
+
+## Initial Setup
+
+- Basic authentication via API keys.
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to upgrade Amandeep Kaur HSG to the latest version. You receive automatic notifications in the dashboard.
+
+<Callout kind="info">
+  Back up your configuration and database before upgrading.
+</Callout>
+
+<Steps>
+  <Step title="Check Current Version" icon="check-circle">
+    Run the version check command:
+
+````bash
+hsg version
+````
+
+    Output shows your current version, e.g., `v1.1.0`.
+  </Step>
+  <Step title="Download Latest" icon="download">
+    <CodeGroup tabs="npm,Docker">
+````bash
+npm update @amandeepkaur/hsg
+````
+````docker
+docker pull amandeepkaur/hsg:latest
+docker run -d --name hsg amandeepkaur/hsg:latest
+````
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="database">
+    Execute database migrations:
+
+````bash
+hsg migrate
+````
+
+    This applies schema changes from the new version.
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart your HSG instance and verify in the dashboard.
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+Get a preview of what's coming next. These enhancements focus on scalability and developer experience.
+
+<Columns cols={3}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    AI-powered insights and custom reporting dashboards.
+  </Card>
+  <Card title="Plugin System" icon="puzzle" href="#">
+    Extend functionality with community plugins.
+  </Card>
+  <Card title="Mobile App" icon="smartphone" href="#">
+    Native iOS and Android apps for on-the-go management.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Join the [GitHub repository](https://github.com/amandeepkaur/hsg) for early access and feedback. Star the project to stay updated.
+</Callout>

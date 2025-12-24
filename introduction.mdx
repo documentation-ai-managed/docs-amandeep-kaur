@@ -1,0 +1,111 @@
+---
+title: Introduction to Amandeep Kaur HSG
+description: Discover the overview of Amandeep Kaur HSG, a comprehensive health services platform. Learn key features, benefits, and how to get started quickly.
+---
+
+## Overview
+
+Amandeep Kaur HSG provides a modern platform for health service management. You can schedule appointments, manage patient records securely, and access analytics to improve your practice. Our mission focuses on simplifying healthcare workflows with reliable tools that prioritize data privacy and user experience.
+
+Built with scalability in mind, the platform supports clinics and individual practitioners. Integrate it via our RESTful API at `https://api.example.com` for seamless automation.
+
+<Callout kind="info">
+  Get started in under 5 minutes with our quickstart guide.
+</Callout>
+
+## Key Features
+
+Amandeep Kaur HSG offers powerful tools to streamline your health services:
+
+<Columns cols={3}>
+  <Card title="Appointment Scheduling" icon="calendar" href="/quickstart">
+    Book and manage appointments with real-time availability checks. Reduce no-shows by 30%.
+  </Card>
+  <Card title="Patient Management" icon="users" href="/authentication">
+    Securely store and access patient records compliant with health standards.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#">
+    Gain insights into patient trends and service performance with interactive charts.
+  </Card>
+</Columns>
+
+These features use our primary brand color `#3B82F6` for consistent visual identity across the dashboard and API responses.
+
+## Quick Start
+
+Follow these steps to set up your first integration:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create an account at `https://dashboard.example.com/signup`. Note your `{API_KEY}` from the dashboard.
+  </Step>
+  <Step title="Install SDK" icon="download">
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      npm install amandeep-kaur-hsg-sdk
+      ```
+      ```python
+      pip install amandeep_kaur_hsg_sdk
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Make First API Call" icon="zap">
+    ```javascript
+    import { HSGClient } from 'amandeep-kaur-hsg-sdk';
+
+    const client = new HSGClient({ apiKey: 'YOUR_API_KEY' });
+    const patients = await client.patients.list();
+    console.log(patients);
+    ```
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Follow our guidelines to maintain consistency when building custom integrations or apps.
+
+<Expandable title="Primary Color Usage" default-open="true">
+  Use `#3B82F6` as the primary blue for buttons, links, and accents.
+
+  ```css
+  :root {
+    --primary-color: #3B82F6;
+  }
+
+  .btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+  }
+  ```
+</Expandable>
+
+<Callout kind="tip" kind="tip">
+  Always pair the primary color with neutral grays for readability. Test contrast ratios above `4.5:1`.
+</Callout>
+
+## Next Steps
+
+Explore more resources to build with Amandeep Kaur HSG:
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Complete setup in minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="API Reference" icon="code" href="#">
+    Full endpoint documentation.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with releases.
+  </Card>
+</Columns>
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[Get API Key]
+    B --> C[Install SDK]
+    C --> D[Make API Call]
+    D --> E[Build Your App]
+```

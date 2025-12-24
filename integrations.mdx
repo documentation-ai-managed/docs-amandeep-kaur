@@ -1,0 +1,153 @@
+---
+title: Integrations and Connections
+description: Connect Amandeep Kaur HSG with third-party services to enhance your workflow and automate processes.
+---
+
+## Overview
+
+Amandeep Kaur HSG supports seamless integrations with popular third-party services. You can automate workflows by connecting to tools like Slack, GitHub, and Stripe. Use webhooks for real-time notifications or the REST API for custom data syncing. This guide covers supported integrations, webhook setup, advanced API usage, and troubleshooting.
+
+<Callout kind="info">
+  Review your plan limits in the dashboard at `https://dashboard.example.com/settings` before adding integrations.
+</Callout>
+
+## Supported Integrations
+
+Connect Amandeep Kaur HSG to these services using pre-built connectors or custom webhooks.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com/apps" target="_blank">
+    Send real-time alerts for events like new users or failed payments.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/apps" target="_blank">
+    Automate repository deployments and issue tracking.
+  </Card>
+  <Card title="Stripe" icon="credit-card" href="https://stripe.com/webhooks" target="_blank">
+    Sync payment events and subscription updates.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks deliver event data to your endpoint in real time. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.example.com/webhooks` and click "New Webhook".
+  </Step>
+  <Step title="Add Endpoint" icon="link">
+    Enter your URL, such as `https://your-webhook-url.com/webhook`, and select events like `user.created`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test event and verify receipt.
+  </Step>
+</Steps>
+
+Handle incoming payloads with this example:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    const event = req.body;
+    console.log('Event received:', event.type);
+    // Process event
+    res.status(200).json({received: true});
+  });
+
+  app.listen(3000);
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.json
+      print(f"Event received: {event['type']}")
+      # Process event
+      return jsonify({'received': True}), 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+## API Connections for Advanced Users
+
+For custom integrations, use the REST API at `https://api.example.com/v1`.
+
+<Tabs>
+  <Tab title="Create User" icon="user-plus">
+    <Request tabs="cURL,JavaScript">
+      ```bash
+      curl -X POST https://api.example.com/v1/users \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+          "name": "John Doe",
+          "email": "john@example.com"
+        }'
+      ```
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/users', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: 'John Doe',
+          email: 'john@example.com'
+        })
+      });
+      const user = await response.json();
+      ```
+    </Request>
+  </Tab>
+  <Tab title="List Events" icon="list">
+    <ParamField path="limit" param-type="number" required="false">
+      Maximum number of events to return (default: 50).
+    </ParamField>
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer token for authentication.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+<Response tabs="200">
+```json
+{
+  "id": "evt_12345",
+  "type": "user.created",
+  "data": {
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+</Response>
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Webhook Not Triggering" default-open="true">
+    Check your endpoint logs for `400` or `500` errors. Verify the URL is publicly accessible and handles `POST` requests with JSON payloads. Retest from the dashboard.
+  </Expandable>
+  <Expandable title="Invalid API Responses">
+    Ensure your `Authorization` header uses `Bearer YOUR_API_KEY`. Rate limits are `100 requests/minute`; exceed this and you receive `429` errors.
+  </Expandable>
+  <Expandable title="Integration Sync Delays">
+    Initial syncs take up to 5 minutes. For real-time needs, use webhooks instead of polling.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Monitor integration health at `https://dashboard.example.com/integrations`. Contact support for persistent issues.
+</Callout>

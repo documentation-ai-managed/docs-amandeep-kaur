@@ -1,0 +1,152 @@
+---
+title: Core Features of Amandeep Kaur HSG
+description: Explore the main capabilities of Amandeep Kaur HSG, including tools for collaboration and management with practical use cases.
+---
+
+## Overview
+
+Amandeep Kaur HSG provides robust tools for team collaboration and project management. You can streamline workflows with real-time editing, task assignment, and analytics dashboards. Key capabilities include document sharing, user permissions, and customizable interfaces, making it ideal for daily operations in health service groups or similar teams.
+
+<Callout kind="info">
+  Start by creating your first project to experience these features hands-on.
+</Callout>
+
+## Primary Features
+
+Discover the core tools that power Amandeep Kaur HSG through these highlighted capabilities.
+
+<Columns cols={3}>
+  <Card title="Real-Time Collaboration" icon="users" href="#collaboration">
+    Edit documents together with live updates and comments. Supports up to `>50` concurrent users per session.
+  </Card>
+
+  <Card title="Task Management" icon="check-square" href="#tasks">
+    Assign, track, and prioritize tasks with deadlines and notifications.
+  </Card>
+
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#analytics">
+    Visualize performance metrics and generate reports in seconds.
+  </Card>
+</Columns>
+
+## Daily Workflow Use Cases
+
+Integrate Amandeep Kaur HSG into your routines with these practical examples. Use the tabs below to explore role-specific workflows.
+
+<Tabs>
+  <Tab title="Team Lead" icon="user-check">
+    Manage projects from start to finish.
+
+    <Steps>
+      <Step title="Create Project" icon="plus">
+        Navigate to the dashboard and click "New Project".
+
+        ```javascript
+        // API call example
+        const project = await fetch('https://api.example.com/projects', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+          body: JSON.stringify({ name: 'Q4 Review' })
+        }).then(res => res.json());
+        ```
+      </Step>
+
+      <Step title="Assign Tasks" icon="arrow-right">
+        Select team members and set deadlines.
+      </Step>
+
+      <Step title="Review Progress" icon="eye">
+        Check the analytics dashboard for updates.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Contributor" icon="edit-3">
+    Focus on execution and feedback.
+
+    <Steps>
+      <Step title="Join Session" icon="log-in">
+        Accept invite via email or dashboard link.
+      </Step>
+
+      <Step title="Collaborate Live" icon="message-circle">
+        Edit documents and add comments in real-time.
+      </Step>
+
+      <Step title="Submit Updates" icon="upload">
+        Mark tasks complete and notify leads.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Customization Options
+
+Tailor Amandeep Kaur HSG to your needs with flexible settings. Update your configuration file to enable features like custom themes or integrations.
+
+<CodeGroup tabs="JavaScript,JSON">
+  ```javascript
+  // config.js - Enable collaboration features
+  export const config = {
+    collaboration: true,
+    theme: 'blue', // Matches brand color #3B82F6
+    maxUsers: 100,
+    autoSave: { interval: 30 } // seconds
+  };
+  ```
+
+  ```json
+  {
+    "collaboration": true,
+    "theme": "blue",
+    "maxUsers": 100,
+    "autoSave": {
+      "interval": 30
+    }
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Custom Plugins" default-open="false">
+
+  Integrate third-party tools via webhooks.
+
+  ```javascript
+  // webhook-handler.js
+  app.post('/webhook', (req, res) => {
+    if (req.body.event === 'task-completed') {
+      notifyTeam(req.body.data);
+    }
+    res.status(200).send('OK');
+  });
+  ```
+
+</Expandable>
+
+## Performance Tips
+
+Optimize your experience with these best practices:
+
+- Limit concurrent sessions to `<100` users for `<100ms` response times.
+- Enable caching in config: `cache: { enabled: true }`.
+- Use the analytics dashboard to monitor usage and scale resources.
+
+| Tip | Benefit | Configuration |
+|-----|---------|---------------|
+| Enable Auto-Save | Prevents data loss | `autoSave.interval=10` |
+| Set User Limits | Improves speed | `maxUsers=50` |
+| Use Webhooks | Real-time notifications | POST to `https://your-webhook-url.com/webhook` |
+
+<Callout kind="tip" kind="success">
+  Visit the [quickstart](/quickstart) for setup, or [authentication](/authentication) for secure access.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Get started in 5 minutes.
+  </Card>
+
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate programmatically.
+  </Card>
+</Columns>
